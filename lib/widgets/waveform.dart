@@ -47,8 +47,8 @@ class WaveformView extends StatelessWidget {
           painter: WaveformPainter(
             samples: bars,
             progress: progress,
-            color: color ?? ClarionColors.line,
-            playedColor: playedColor ?? ClarionColors.gold,
+            color: color ?? ClarionColors.shadow,
+            playedColor: playedColor ?? ClarionColors.accent,
           ),
         ),
       ),

@@ -9,6 +9,8 @@ import '../widgets/clarion_mark.dart';
 import '../widgets/empty_library.dart';
 import '../widgets/player_sheet.dart';
 import '../widgets/recording_tile.dart';
+import '../widgets/soft_ui.dart';
+import 'player_screen.dart';
 import 'recorder_screen.dart';
 import 'settings_screen.dart';
 
@@ -42,14 +44,13 @@ class _LibraryScreenState extends State<LibraryScreen> {
   Future<void> _openPlayer(VoiceNote note) async {
     await context.read<PlayerController>().open(note);
     if (!mounted) return;
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: ClarionColors.inkElevated,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+    await Navigator.of(context).push(
+      PageRouteBuilder<void>(
+        pageBuilder: (_, __, ___) => const PlayerScreen(),
+        transitionsBuilder: (_, animation, __, child) {
+          return FadeTransition(opacity: animation, child: child);
+        },
       ),
-      builder: (_) => const PlayerSheet(),
     );
   }
 
@@ -60,15 +61,25 @@ class _LibraryScreenState extends State<LibraryScreen> {
     final groups = library.groupedVisible();
 
     return Scaffold(
+      backgroundColor: ClarionColors.canvas,
       body: SafeArea(
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 8, 0),
+              padding: const EdgeInsets.fromLTRB(20, 12, 12, 0),
               child: Row(
                 children: [
-                  const ClarionMark(size: 32),
-                  const SizedBox(width: 10),
+                  Container(
+                    width: 46,
+                    height: 46,
+                    decoration: BoxDecoration(
+                      color: ClarionColors.card,
+                      shape: BoxShape.circle,
+                      boxShadow: SoftShadows.raised(dip: 0.6),
+                    ),
+                    child: const Center(child: ClarionMark(size: 26)),
+                  ),
+                  const SizedBox(width: 12),
                   const Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -79,6 +90,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                             fontSize: 28,
                             fontWeight: FontWeight.w600,
                             letterSpacing: -0.6,
+                            color: ClarionColors.inkStrong,
                           ),
                         ),
                         Text(
@@ -92,8 +104,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
                       ],
                     ),
                   ),
-                  IconButton(
-                    tooltip: 'Settings',
+                  SoftCircleButton(
+                    icon: Icons.tune_rounded,
                     onPressed: () {
                       Navigator.of(context).push(
                         MaterialPageRoute<void>(
@@ -101,7 +113,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
                         ),
                       );
                     },
-                    icon: const Icon(Icons.tune_rounded),
+                    size: 46,
+                    iconSize: 22,
                   ),
                 ],
               ),
@@ -146,7 +159,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             Expanded(
               child: library.loading
                   ? const Center(
-                      child: CircularProgressIndicator(color: ClarionColors.gold),
+                      child: CircularProgressIndicator(color: ClarionColors.accent),
                     )
                   : library.visibleNotes.isEmpty
                       ? EmptyLibrary(searching: library.query.isNotEmpty || library.favoritesOnly)
@@ -221,8 +234,8 @@ class _Group extends StatelessWidget {
                   alignment: Alignment.centerRight,
                   padding: const EdgeInsets.only(right: 20),
                   decoration: BoxDecoration(
-                    color: ClarionColors.danger.withOpacity(0.18),
-                    borderRadius: BorderRadius.circular(20),
+                    color: ClarionColors.danger.withOpacity(0.14),
+                    borderRadius: BorderRadius.circular(22),
                   ),
                   child: const Icon(Icons.delete_outline_rounded, color: ClarionColors.danger),
                 ),
@@ -286,14 +299,16 @@ class _FilterChip extends StatelessWidget {
       label: Text(label),
       selected: selected,
       onSelected: (_) => onTap(),
-      selectedColor: ClarionColors.gold,
-      backgroundColor: ClarionColors.panel,
+      selectedColor: ClarionColors.accent,
+      backgroundColor: ClarionColors.card,
       labelStyle: TextStyle(
-        color: selected ? ClarionColors.ink : ClarionColors.cream,
+        color: selected ? Colors.white : ClarionColors.ink,
         fontWeight: FontWeight.w600,
       ),
-      side: BorderSide(color: selected ? ClarionColors.gold : ClarionColors.line),
+      side: BorderSide(color: selected ? ClarionColors.accent : Colors.transparent),
       showCheckmark: false,
+      elevation: selected ? 0 : 1,
+      shadowColor: ClarionColors.shadow,
     );
   }
 }
@@ -306,30 +321,41 @@ class _RecordCta extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: ClarionColors.record,
-      borderRadius: BorderRadius.circular(999),
-      elevation: 8,
-      shadowColor: ClarionColors.record.withOpacity(0.4),
+      color: Colors.transparent,
       child: InkWell(
         onTap: onPressed,
         borderRadius: BorderRadius.circular(999),
-        child: const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.fiber_manual_record, color: Colors.white, size: 18),
-              SizedBox(width: 8),
-              Text(
-                'Record',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16,
-                  letterSpacing: 0.3,
+        child: Ink(
+          decoration: BoxDecoration(
+            color: ClarionColors.card,
+            borderRadius: BorderRadius.circular(999),
+            boxShadow: SoftShadows.raised(dip: 0.85),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 18,
+                  height: 18,
+                  decoration: const BoxDecoration(
+                    color: ClarionColors.record,
+                    shape: BoxShape.circle,
+                  ),
                 ),
-              ),
-            ],
+                const SizedBox(width: 10),
+                const Text(
+                  'Record',
+                  style: TextStyle(
+                    color: ClarionColors.inkStrong,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
+                    letterSpacing: 0.3,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

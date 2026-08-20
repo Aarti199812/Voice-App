@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/clarion_theme.dart';
 import 'clarion_mark.dart';
+import 'soft_ui.dart';
 
 class EmptyLibrary extends StatelessWidget {
   const EmptyLibrary({super.key, this.searching = false});
@@ -20,9 +21,9 @@ class EmptyLibrary extends StatelessWidget {
               width: 92,
               height: 92,
               decoration: BoxDecoration(
-                color: ClarionColors.panel,
+                color: ClarionColors.card,
                 shape: BoxShape.circle,
-                border: Border.all(color: ClarionColors.line),
+                boxShadow: SoftShadows.raised(dip: 0.8),
               ),
               child: const Center(child: ClarionMark(size: 42)),
             ),
@@ -32,7 +33,7 @@ class EmptyLibrary extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w600,
-                color: ClarionColors.cream,
+                color: ClarionColors.inkStrong,
               ),
             ),
             const SizedBox(height: 10),

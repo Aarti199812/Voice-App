@@ -21,11 +21,11 @@ class _MarkPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final gold = Paint()
-      ..color = ClarionColors.gold
+      ..color = ClarionColors.accent
       ..style = PaintingStyle.stroke
       ..strokeWidth = size.width * 0.08
       ..strokeCap = StrokeCap.round;
-    final fill = Paint()..color = ClarionColors.gold;
+    final fill = Paint()..color = ClarionColors.accent;
 
     final bell = Path()
       ..moveTo(size.width * 0.30, size.height * 0.28)

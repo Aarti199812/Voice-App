@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../state/recorder_controller.dart';
 import '../theme/clarion_theme.dart';
+import 'soft_ui.dart';
 
 class RecordButton extends StatefulWidget {
   const RecordButton({
@@ -78,7 +79,7 @@ class _RecordButtonState extends State<RecordButton>
                       spreadRadius: glow * 0.15,
                     ),
                   ]
-                : const [],
+                : SoftShadows.raised(),
           ),
           child: child,
         );
@@ -99,9 +100,8 @@ class _RecordButtonState extends State<RecordButton>
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Color(0xFFFF5A4D), ClarionColors.record],
+                colors: [ClarionColors.playTop, ClarionColors.playBottom],
               ),
-              border: Border.all(color: const Color(0x33FFFFFF), width: 2),
             ),
             child: Center(
               child: AnimatedContainer(
@@ -109,7 +109,7 @@ class _RecordButtonState extends State<RecordButton>
                 width: paused || recording ? 28 : 58,
                 height: paused || recording ? 28 : 58,
                 decoration: BoxDecoration(
-                  color: ClarionColors.cream,
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(
                     paused || recording ? 6 : 29,
                   ),
@@ -117,7 +117,7 @@ class _RecordButtonState extends State<RecordButton>
                 child: paused
                     ? const Icon(
                         Icons.play_arrow_rounded,
-                        color: ClarionColors.record,
+                        color: ClarionColors.playBottom,
                         size: 22,
                       )
                     : null,

@@ -8,7 +8,7 @@ void main() {
   testWidgets('empty library shows the booth message', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
-        theme: ClarionTheme.dark,
+        theme: ClarionTheme.light,
         home: const Scaffold(body: EmptyLibrary()),
       ),
     );

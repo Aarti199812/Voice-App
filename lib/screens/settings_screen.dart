@@ -6,6 +6,7 @@ import '../state/library_controller.dart';
 import '../state/settings_controller.dart';
 import '../theme/clarion_theme.dart';
 import '../widgets/clarion_mark.dart';
+import '../widgets/soft_ui.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -16,6 +17,7 @@ class SettingsScreen extends StatelessWidget {
     final count = context.watch<LibraryController>().notes.length;
 
     return Scaffold(
+      backgroundColor: ClarionColors.canvas,
       appBar: AppBar(title: const Text('Settings')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
@@ -23,9 +25,9 @@ class SettingsScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: ClarionColors.panel,
+              color: ClarionColors.card,
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: ClarionColors.line),
+              boxShadow: SoftShadows.raised(dip: 0.6),
             ),
             child: const Row(
               children: [
@@ -40,6 +42,7 @@ class SettingsScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w600,
+                          color: ClarionColors.inkStrong,
                         ),
                       ),
                       SizedBox(height: 4),
@@ -61,7 +64,7 @@ class SettingsScreen extends StatelessWidget {
             return Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Material(
-                color: selected ? ClarionColors.panelStrong : ClarionColors.panel,
+                color: selected ? const Color(0xFFD7EAF7) : ClarionColors.card,
                 borderRadius: BorderRadius.circular(18),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(18),
@@ -74,7 +77,7 @@ class SettingsScreen extends StatelessWidget {
                           selected
                               ? Icons.radio_button_checked_rounded
                               : Icons.radio_button_off_rounded,
-                          color: selected ? ClarionColors.gold : ClarionColors.muted,
+                          color: selected ? ClarionColors.accent : ClarionColors.muted,
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -83,7 +86,10 @@ class SettingsScreen extends StatelessWidget {
                             children: [
                               Text(
                                 quality.label,
-                                style: const TextStyle(fontWeight: FontWeight.w600),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  color: ClarionColors.inkStrong,
+                                ),
                               ),
                               Text(
                                 quality.subtitle,
@@ -128,12 +134,12 @@ class SettingsScreen extends StatelessWidget {
           const _SectionLabel('Library'),
           ListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-            leading: const Icon(Icons.library_music_outlined),
+            leading: const Icon(Icons.library_music_outlined, color: ClarionColors.ink),
             title: const Text('Saved notes'),
             trailing: Text(
               '$count',
               style: const TextStyle(
-                color: ClarionColors.goldSoft,
+                color: ClarionColors.accent,
                 fontWeight: FontWeight.w600,
               ),
             ),

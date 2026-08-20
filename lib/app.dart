@@ -12,14 +12,14 @@ class ClarionApp extends StatelessWidget {
     return MaterialApp(
       title: 'Clarion',
       debugShowCheckedModeBanner: false,
-      theme: ClarionTheme.dark,
+      theme: ClarionTheme.light,
       home: const LibraryScreen(),
       builder: (context, child) {
         return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: SystemUiOverlayStyle.light.copyWith(
+          value: SystemUiOverlayStyle.dark.copyWith(
             statusBarColor: Colors.transparent,
-            systemNavigationBarColor: ClarionColors.ink,
-            systemNavigationBarIconBrightness: Brightness.light,
+            systemNavigationBarColor: ClarionColors.canvas,
+            systemNavigationBarIconBrightness: Brightness.dark,
           ),
           child: child ?? const SizedBox.shrink(),
         );
