@@ -5,38 +5,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../theme/clarion_theme.dart';
+import 'glass.dart';
 
 class SoftShadows {
   static List<BoxShadow> raised({double dip = 1, Color? tint}) {
-    final dark = tint ?? ClarionColors.shadow;
     return [
       BoxShadow(
-        color: Colors.white.withOpacity(0.92),
-        offset: Offset(-5 * dip, -5 * dip),
-        blurRadius: 10 * dip,
-      ),
-      BoxShadow(
-        color: dark.withOpacity(0.45),
-        offset: Offset(6 * dip, 8 * dip),
-        blurRadius: 14 * dip,
+        color: (tint ?? const Color(0xFF507EA8)).withOpacity(0.22 * dip),
+        blurRadius: 18 * dip,
+        offset: Offset(0, 8 * dip),
       ),
     ];
   }
 
-  static List<BoxShadow> onWater({double dip = 1}) {
-    return [
-      BoxShadow(
-        color: Colors.white.withOpacity(0.78),
-        offset: Offset(-4 * dip, -4 * dip),
-        blurRadius: 10 * dip,
-      ),
-      BoxShadow(
-        color: const Color(0xFF8FB6D2).withOpacity(0.45),
-        offset: Offset(5 * dip, 7 * dip),
-        blurRadius: 12 * dip,
-      ),
-    ];
-  }
+  static List<BoxShadow> onWater({double dip = 1}) => raised(dip: dip);
 }
 
 class SoftBackChip extends StatelessWidget {
@@ -46,24 +28,17 @@ class SoftBackChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onPressed,
-        borderRadius: BorderRadius.circular(18),
-        child: Ink(
-          width: 52,
-          height: 52,
-          decoration: BoxDecoration(
-            color: ClarionColors.card,
-            borderRadius: BorderRadius.circular(18),
-            boxShadow: SoftShadows.raised(dip: 0.7),
-          ),
-          child: const Icon(
-            Icons.arrow_back_ios_new_rounded,
-            size: 18,
-            color: ClarionColors.ink,
-          ),
+    return GlassPanel(
+      radius: 18,
+      padding: const EdgeInsets.all(14),
+      onTap: onPressed,
+      child: const SizedBox(
+        width: 24,
+        height: 24,
+        child: Icon(
+          Icons.arrow_back_ios_new_rounded,
+          size: 18,
+          color: ClarionColors.ink,
         ),
       ),
     );
@@ -90,27 +65,16 @@ class SoftCircleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onPressed == null
-            ? null
-            : () {
-                HapticFeedback.selectionClick();
-                onPressed!();
-              },
-        child: Ink(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: onWater ? const Color(0xFFEAF4FB) : ClarionColors.card,
-            boxShadow: onWater ? SoftShadows.onWater() : SoftShadows.raised(dip: 0.75),
-          ),
-          child: Icon(icon, size: iconSize, color: iconColor),
-        ),
-      ),
+    return GlassCircle(
+      size: size,
+      tint: onWater ? const Color(0xE8F3F8FC) : const Color(0xF2FFFFFF),
+      onPressed: onPressed == null
+          ? null
+          : () {
+              HapticFeedback.selectionClick();
+              onPressed!();
+            },
+      child: Icon(icon, size: iconSize, color: iconColor),
     );
   }
 }
@@ -144,49 +108,16 @@ class SoftPlayButton extends StatelessWidget {
           height: size,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                Color(0xFFB6E7FA),
-                ClarionColors.playTop,
-                ClarionColors.playBottom,
-              ],
-              stops: [0.0, 0.42, 1.0],
-            ),
+            color: ClarionColors.accent,
             boxShadow: [
               BoxShadow(
-                color: ClarionColors.playBottom.withOpacity(0.35),
-                blurRadius: 18,
-                offset: const Offset(0, 8),
-              ),
-              BoxShadow(
-                color: Colors.white.withOpacity(0.7),
+                color: ClarionColors.accent.withOpacity(0.22),
                 blurRadius: 10,
-                offset: const Offset(-4, -4),
+                offset: const Offset(0, 4),
               ),
             ],
           ),
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Positioned(
-                top: size * 0.12,
-                left: size * 0.18,
-                child: IgnorePointer(
-                  child: Container(
-                    width: size * 0.46,
-                    height: size * 0.26,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(40),
-                      color: Colors.white.withOpacity(0.28),
-                    ),
-                  ),
-                ),
-              ),
-              Icon(icon, size: size * 0.42, color: Colors.white),
-            ],
-          ),
+          child: Icon(icon, size: size * 0.42, color: Colors.white),
         ),
       ),
     );
@@ -249,16 +180,12 @@ class _AlbumDiscState extends State<AlbumDisc>
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: Colors.white,
-        boxShadow: [
+        border: Border.all(color: const Color(0xFFE6EBF1)),
+        boxShadow: const [
           BoxShadow(
-            color: const Color(0xFF8AA0B4).withOpacity(0.28),
-            blurRadius: 22,
-            offset: const Offset(0, 12),
-          ),
-          BoxShadow(
-            color: Colors.white.withOpacity(0.9),
+            color: Color(0x140F172A),
             blurRadius: 8,
-            offset: const Offset(0, -3),
+            offset: Offset(0, 2),
           ),
         ],
       ),
@@ -321,8 +248,8 @@ class _OrchidPainter extends CustomPainter {
       );
       canvas.restore();
     }
-    canvas.drawCircle(Offset.zero, s * 0.12, Paint()..color = const Color(0xFFEFE6D6));
-    canvas.drawCircle(Offset(0, s * 0.02), s * 0.045, Paint()..color = const Color(0xFFD9C4A0));
+    canvas.drawCircle(Offset.zero, s * 0.12, Paint()..color = const Color(0xFFE8F2FA));
+    canvas.drawCircle(Offset(0, s * 0.02), s * 0.045, Paint()..color = const Color(0xFF9BB8D0));
     canvas.restore();
   }
 
@@ -389,39 +316,9 @@ class DripSurfacePainter extends CustomPainter {
     final path = Path()
       ..moveTo(0, 0)
       ..lineTo(w, 0)
-      ..lineTo(w, y);
-
-    path.cubicTo(
-      w * 0.96, y + a * 0.01,
-      w * 0.93, y + a * 0.095,
-      w * 0.85, y + a * 0.09,
-    );
-    path.cubicTo(
-      w * 0.78, y + a * 0.085,
-      w * 0.76, y + a * 0.02,
-      w * 0.69, y + a * 0.028,
-    );
-    path.cubicTo(
-      w * 0.62, y + a * 0.036,
-      w * 0.60, y + a * 0.12,
-      w * 0.51, y + a * 0.11,
-    );
-    path.cubicTo(
-      w * 0.42, y + a * 0.10,
-      w * 0.41, y + a * 0.018,
-      w * 0.33, y + a * 0.03,
-    );
-    path.cubicTo(
-      w * 0.26, y + a * 0.04,
-      w * 0.24, y + a * 0.125,
-      w * 0.16, y + a * 0.11,
-    );
-    path.cubicTo(
-      w * 0.09, y + a * 0.096,
-      w * 0.07, y + a * 0.02,
-      0, y + a * 0.03,
-    );
-    path.close();
+      ..lineTo(w, y)
+      ..cubicTo(w * 0.75, y, w * 0.25, y + a * 0.04, 0, y)
+      ..close();
     return path;
   }
 
@@ -430,36 +327,7 @@ class DripSurfacePainter extends CustomPainter {
     final y = size.height * 0.48;
     final a = size.height;
     final path = Path()..moveTo(w, y);
-    path.cubicTo(
-      w * 0.96, y + a * 0.01,
-      w * 0.93, y + a * 0.095,
-      w * 0.85, y + a * 0.09,
-    );
-    path.cubicTo(
-      w * 0.78, y + a * 0.085,
-      w * 0.76, y + a * 0.02,
-      w * 0.69, y + a * 0.028,
-    );
-    path.cubicTo(
-      w * 0.62, y + a * 0.036,
-      w * 0.60, y + a * 0.12,
-      w * 0.51, y + a * 0.11,
-    );
-    path.cubicTo(
-      w * 0.42, y + a * 0.10,
-      w * 0.41, y + a * 0.018,
-      w * 0.33, y + a * 0.03,
-    );
-    path.cubicTo(
-      w * 0.26, y + a * 0.04,
-      w * 0.24, y + a * 0.125,
-      w * 0.16, y + a * 0.11,
-    );
-    path.cubicTo(
-      w * 0.09, y + a * 0.096,
-      w * 0.07, y + a * 0.02,
-      0, y + a * 0.03,
-    );
+    path.cubicTo(w * 0.75, y, w * 0.25, y + a * 0.04, 0, y);
     return path;
   }
 
@@ -468,21 +336,13 @@ class DripSurfacePainter extends CustomPainter {
     canvas.drawRect(Offset.zero & size, Paint()..color = ClarionColors.water);
 
     final drip = dripPath(size);
-    canvas.drawPath(
-      drip.shift(const Offset(0, 10)),
-      Paint()
-        ..color = const Color(0x223A5A70)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12),
-    );
-    canvas.drawPath(drip, Paint()..color = ClarionColors.card);
+    canvas.drawPath(drip, Paint()..color = Colors.white);
     canvas.drawPath(
       dripEdge(size),
       Paint()
-        ..color = Colors.white.withOpacity(0.88)
+        ..color = const Color(0xFFE6EBF1)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 6
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
+        ..strokeWidth = 1,
     );
   }
 
@@ -514,30 +374,41 @@ class SoftPlayerCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final discSize = (constraints.maxWidth * 0.50)
-            .clamp(132.0, math.min(208.0, constraints.maxHeight * 0.34));
+        final discSize = (constraints.maxWidth * 0.46)
+            .clamp(128.0, math.min(188.0, constraints.maxHeight * 0.32));
         return Container(
           width: double.infinity,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(42),
-            boxShadow: [
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: const [
               BoxShadow(
-                color: const Color(0xFFB7C3D0).withOpacity(0.55),
-                blurRadius: 28,
-                offset: const Offset(10, 16),
-              ),
-              BoxShadow(
-                color: Colors.white.withOpacity(0.85),
-                blurRadius: 18,
-                offset: const Offset(-8, -8),
+                color: Color(0x140F172A),
+                blurRadius: 12,
+                offset: Offset(0, 4),
               ),
             ],
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(42),
+            borderRadius: BorderRadius.circular(24),
             child: Stack(
               children: [
+                const Positioned.fill(
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+                    child: ColoredBox(color: Color(0xF5FFFFFF)),
+                  ),
+                ),
                 const Positioned.fill(child: DripSurface()),
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(color: const Color(0xFFE6EBF1)),
+                      ),
+                    ),
+                  ),
+                ),
                 Column(
                   children: [
                     Padding(

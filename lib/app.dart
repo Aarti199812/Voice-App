@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'screens/library_screen.dart';
+import 'screens/recorder_screen.dart';
 import 'theme/clarion_theme.dart';
 
 class ClarionApp extends StatelessWidget {
@@ -13,13 +13,13 @@ class ClarionApp extends StatelessWidget {
       title: 'Clarion',
       debugShowCheckedModeBanner: false,
       theme: ClarionTheme.light,
-      home: const LibraryScreen(),
+      home: const RecorderScreen(asHome: true),
       builder: (context, child) {
         return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: SystemUiOverlayStyle.dark.copyWith(
+          value: SystemUiOverlayStyle.light.copyWith(
             statusBarColor: Colors.transparent,
-            systemNavigationBarColor: ClarionColors.canvas,
-            systemNavigationBarIconBrightness: Brightness.dark,
+            systemNavigationBarColor: ClarionColors.night,
+            systemNavigationBarIconBrightness: Brightness.light,
           ),
           child: child ?? const SizedBox.shrink(),
         );

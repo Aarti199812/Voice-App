@@ -109,6 +109,7 @@ class RecorderController extends ChangeNotifier {
     if (state != CaptureState.recording) return;
     await _recorder.pause();
     _watch.stop();
+    elapsed = _watch.elapsed;
     state = CaptureState.paused;
     notifyListeners();
   }
@@ -191,7 +192,10 @@ class RecorderController extends ChangeNotifier {
 
   void _startClock() {
     _clock?.cancel();
-    _clock = Timer.periodic(const Duration(milliseconds: 200), (_) {
+    elapsed = _watch.elapsed;
+    notifyListeners();
+    _clock = Timer.periodic(const Duration(milliseconds: 100), (_) {
+      if (state != CaptureState.recording) return;
       elapsed = _watch.elapsed;
       notifyListeners();
     });

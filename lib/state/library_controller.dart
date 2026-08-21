@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 
 import '../models/voice_note.dart';
 import '../services/library_store.dart';
-import '../utils/formatters.dart';
 import '../utils/library_groups.dart';
 
 class LibraryController extends ChangeNotifier {
@@ -57,7 +56,7 @@ class LibraryController extends ChangeNotifier {
   Future<VoiceNote> addRecording(RecordingResult result, {String? title}) async {
     final note = VoiceNote(
       id: result.id,
-      title: title ?? defaultRecordingTitle(result.createdAt),
+      title: title ?? _nextRecordingTitle(),
       fileName: result.fileName,
       createdAt: result.createdAt,
       duration: result.duration,
@@ -67,6 +66,17 @@ class LibraryController extends ChangeNotifier {
     await _store.saveNotes(_notes);
     notifyListeners();
     return note;
+  }
+
+  String _nextRecordingTitle() {
+    const base = 'New Recording';
+    final titles = _notes.map((n) => n.title).toSet();
+    if (!titles.contains(base)) return base;
+    var i = 2;
+    while (titles.contains('$base $i')) {
+      i++;
+    }
+    return '$base $i';
   }
 
   Future<void> rename(VoiceNote note, String title) async {

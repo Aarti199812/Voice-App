@@ -1,8 +1,7 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../theme/clarion_theme.dart';
-import 'clarion_mark.dart';
-import 'soft_ui.dart';
 
 class EmptyLibrary extends StatelessWidget {
   const EmptyLibrary({super.key, this.searching = false});
@@ -17,30 +16,25 @@ class EmptyLibrary extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              width: 92,
-              height: 92,
-              decoration: BoxDecoration(
-                color: ClarionColors.card,
-                shape: BoxShape.circle,
-                boxShadow: SoftShadows.raised(dip: 0.8),
-              ),
-              child: const Center(child: ClarionMark(size: 42)),
+            Icon(
+              searching ? CupertinoIcons.search : CupertinoIcons.mic,
+              size: 48,
+              color: ClarionColors.muted,
             ),
-            const SizedBox(height: 22),
+            const SizedBox(height: 18),
             Text(
-              searching ? 'No matching notes' : 'Your booth is empty',
+              searching ? 'No matching recordings' : 'No Recordings',
               style: const TextStyle(
                 fontSize: 22,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w700,
                 color: ClarionColors.inkStrong,
               ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             Text(
               searching
                   ? 'Try another title, or clear the search.'
-                  : 'Tap Record and capture a thought, meeting, or melody. Clarion keeps it on this device.',
+                  : 'Tap the red button to record. Every save stays on this device.',
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: ClarionColors.muted,

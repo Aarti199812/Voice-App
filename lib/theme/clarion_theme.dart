@@ -1,24 +1,34 @@
 import 'package:flutter/material.dart';
 
 class ClarionColors {
-  static const canvas = Color(0xFFE6EBEF);
-  static const card = Color(0xFFF4F6F8);
-  static const water = Color(0xFFC5E0F4);
-  static const waterDeep = Color(0xFFB7D6EE);
-  static const ink = Color(0xFF4A6A82);
-  static const inkStrong = Color(0xFF3A586E);
-  static const muted = Color(0xFF8AA6BA);
-  static const accent = Color(0xFF5AA3D6);
-  static const accentSoft = Color(0xFF8ED0F0);
+  static const canvas = Color(0xFFF2F2F7);
+  static const card = Color(0xFFFFFFFF);
+  static const frost = Color(0xFFF7F7F8);
+  static const water = Color(0xFFEEF5FA);
+  static const waterDeep = Color(0xFFE4F0F8);
+  static const ink = Color(0xFF1C1C1E);
+  static const inkStrong = Color(0xFF000000);
+  static const muted = Color(0xFF8E8E93);
+  static const accent = Color(0xFF007AFF);
+  static const accentSoft = Color(0xFF8B7CFF);
   static const playTop = Color(0xFF9BDBF6);
   static const playBottom = Color(0xFF4B9FD6);
   static const white = Color(0xFFFFFFFF);
-  static const shadow = Color(0xFFC5CED8);
-  static const record = Color(0xFFE24B4B);
-  static const danger = Color(0xFFE05656);
-  static const success = Color(0xFF5CBC9A);
-  static const gold = Color(0xFFE0B15A);
-  static const goldSoft = Color(0xFFE8C48A);
+  static const shadow = Color(0xFFD1D1D6);
+  static const record = Color(0xFFFF3B30);
+  static const danger = Color(0xFFFF3B30);
+  static const success = Color(0xFF34C759);
+  static const gold = Color(0xFFFFCC00);
+  static const goldSoft = Color(0xFFFFD60A);
+  static const search = Color(0xFFE8E8ED);
+  static const hairline = Color(0xFFC6C6C8);
+  static const night = Color(0xFF070B18);
+  static const nightSoft = Color(0xFF101628);
+  static const nightBar = Color(0xFF161C2E);
+  static const waveHi = Color(0xFFC6BBFF);
+  static const waveMid = Color(0xFF7B6CFF);
+  static const waveLo = Color(0xFF3A2FA8);
+  static const pauseBlue = Color(0xFF3B7CFF);
 }
 
 class ClarionTheme {
@@ -36,11 +46,11 @@ class ClarionTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       colorScheme: scheme,
-      scaffoldBackgroundColor: ClarionColors.canvas,
-      canvasColor: ClarionColors.canvas,
+      scaffoldBackgroundColor: Colors.transparent,
+      canvasColor: Colors.transparent,
       splashFactory: InkRipple.splashFactory,
       appBarTheme: const AppBarTheme(
-        backgroundColor: ClarionColors.canvas,
+        backgroundColor: Colors.transparent,
         foregroundColor: ClarionColors.ink,
         elevation: 0,
         centerTitle: false,
@@ -80,19 +90,19 @@ class ClarionTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: const Color(0xFFDDE3EA),
+        fillColor: ClarionColors.search,
         hintStyle: const TextStyle(color: ClarionColors.muted),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: ClarionColors.accent, width: 1.2),
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide.none,
         ),
       ),
       textTheme: const TextTheme(

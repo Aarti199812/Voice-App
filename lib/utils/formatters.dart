@@ -10,14 +10,29 @@ String formatDuration(Duration duration) {
   return '$minutes:$seconds';
 }
 
+/// Live capture clock: always `HH:MM:SS`, starts at `00:00:00`.
 String formatClock(Duration duration) {
   final hours = duration.inHours.toString().padLeft(2, '0');
   final minutes = duration.inMinutes.remainder(60).toString().padLeft(2, '0');
   final seconds = duration.inSeconds.remainder(60).toString().padLeft(2, '0');
-  if (duration.inHours > 0) {
-    return '$hours:$minutes:$seconds';
+  return '$hours:$minutes:$seconds';
+}
+
+/// iOS Voice Memos style: `0:04`, `12:05`.
+String formatCompact(Duration duration) {
+  final abs = duration.abs();
+  final seconds = abs.inSeconds.remainder(60).toString().padLeft(2, '0');
+  if (abs.inHours > 0) {
+    final minutes = abs.inMinutes.remainder(60).toString().padLeft(2, '0');
+    return '${abs.inHours}:$minutes:$seconds';
   }
-  return '$minutes:$seconds';
+  return '${abs.inMinutes}:$seconds';
+}
+
+String formatRemaining(Duration position, Duration duration) {
+  final left = duration - position;
+  if (left <= Duration.zero) return '-0:00';
+  return '-${formatCompact(left)}';
 }
 
 String defaultRecordingTitle(DateTime dateTime) {

@@ -19,6 +19,32 @@ void main() {
     });
   });
 
+  group('formatClock', () {
+    test('starts at zero like a voice recorder', () {
+      expect(formatClock(Duration.zero), '00:00:00');
+    });
+
+    test('ticks seconds then minutes then hours', () {
+      expect(formatClock(const Duration(seconds: 1)), '00:00:01');
+      expect(formatClock(const Duration(minutes: 2, seconds: 32)), '00:02:32');
+      expect(formatClock(const Duration(hours: 1, minutes: 2, seconds: 3)), '01:02:03');
+    });
+  });
+
+  group('formatCompact', () {
+    test('drops the leading zero on minutes', () {
+      expect(formatCompact(const Duration(seconds: 4)), '0:04');
+      expect(formatCompact(const Duration(minutes: 12, seconds: 5)), '12:05');
+    });
+
+    test('remaining time is signed', () {
+      expect(
+        formatRemaining(const Duration(seconds: 4), const Duration(seconds: 12)),
+        '-0:08',
+      );
+    });
+  });
+
   group('groupLabelFor', () {
     final now = DateTime(2026, 8, 20, 15, 0);
 
